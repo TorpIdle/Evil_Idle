@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#0c0b0e">
+    <link rel="stylesheet" href="./style.css">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Evil Idle</title>
+</head>
+
+<body>
+
+<div class="game">
+
+    <div class="title-row">
+        <h1>Evil Idle</h1>
+        <button type="button" class="save-menu-button" onclick="toggleSavePanel()">Save</button>
+    </div>
+
+    <div id="save-panel" class="save-panel hidden">
+        <div class="save-panel-header">
+            <div>
+                <strong>Save Management</strong>
+                <small id="save-status">Autosaves every 10 seconds</small>
+            </div>
+            <button type="button" class="icon-button" onclick="toggleSavePanel()" aria-label="Close save panel">×</button>
+        </div>
+        <div class="save-actions">
+            <button type="button" onclick="manualSave()">Save Now</button>
+            <button type="button" onclick="showExportSave()">Export</button>
+            <button type="button" onclick="showImportSave()">Import</button>
+            <button type="button" class="danger-button" onclick="resetGame()">Reset Game</button>
+        </div>
+        <textarea id="save-text" class="save-text hidden" spellcheck="false" aria-label="Save data"></textarea>
+        <div id="save-text-actions" class="save-text-actions hidden">
+            <button type="button" id="copy-save-button" onclick="copyExportSave()">Copy</button>
+            <button type="button" id="import-save-button" onclick="confirmImportSave()">Load Save</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">Resources</h2>
+
+    <div class="resources">
+        <div class="resource-box resource-tooltip" tabindex="0">
+            <h3>💰 Gold</h3>
+            <span id="gold" data-exact="10">10</span>
+            <div class="tooltip-card">
+                <strong>Gold</strong>
+                <span>Stolen from fallen adventurers. Used to recruit minions and buy schemes.</span>
+                <small>Exact: <b data-exact-for="gold">10</b></small>
+            </div>
+        </div>
+
+        <div class="resource-box resource-tooltip" tabindex="0">
+            <h3>🌑 Dark Influence</h3>
+            <span id="dark-influence" data-exact="0">0</span>
+            <small class="resource-substat"><span id="dark-influence-rate" data-exact="0">0</span>/sec</small>
+            <div class="tooltip-card">
+                <strong>Dark Influence</strong>
+                <span>Your growing reputation as the world's greatest villain. Used to attract stronger heroes and reap more souls.</span>
+                <small>Exact: <b data-exact-for="dark-influence">0</b></small>
+            </div>
+        </div>
+
+        <div class="resource-box resource-tooltip" tabindex="0">
+            <h3>👻 Souls</h3>
+            <span id="souls" data-exact="0">0</span>
+            <div class="tooltip-card">
+                <strong>Souls</strong>
+                <span>Harvested from fallen adventurers. Used for minion and scheme upgrades.</span>
+                <small>Exact: <b data-exact-for="souls">0</b></small>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Dungeon Status</h2>
+
+    <div class="status-grid compact-status-grid">
+        <div class="status-card waiting-card">
+            <span class="status-label">Waiting</span>
+            <strong id="queue">0</strong>
+            <small>
+                <span id="arrival-rate">0.20</span> arrivals/sec
+            </small>
+        </div>
+
+        <div class="status-card enemy-summary-card">
+            <span class="status-label">Current Enemy</span>
+            <strong id="encounter-target">Peasant</strong>
+
+            <div class="enemy-summary-stats">
+                <span id="encounter-hp">❤️ 10 HP</span>
+                <span id="encounter-reward">💰 5</span>
+                <span id="encounter-soul-chance">👻 10%</span>
+            </div>
+        </div>
+
+        <div class="status-card waiting-card dps-card">
+            <span class="status-label">DPS</span>
+            <strong id="dps">0</strong>
+        </div>
+    </div>
+
+    <div class="encounter-card">
+        <div class="health-bar">
+            <div
+                id="encounter-hp-fill"
+                class="health-bar-fill"
+            ></div>
+        </div>
+
+        <div id="encounter-hp-text">
+            Waiting for the next arrival
+        </div>
+    </div>
+
+
+    <div class="tabs">
+        <button type="button" data-tab="gold-tab" onclick="openTab('gold-tab')">
+            💰 Gold
+        </button>
+
+        <button type="button" data-tab="influence-tab" onclick="openTab('influence-tab')">
+            🌑 Dark Influence
+        </button>
+
+        <button type="button" data-tab="souls-tab" onclick="openTab('souls-tab')">
+            👻 Souls
+        </button>
+    </div>
+
+    <div id="gold-tab" class="tab-content">
+        <div class="shop-columns">
+
+            <div class="shop-column">
+                <h2>Minions</h2>
+                <div id="minion-container"></div>
+            </div>
+
+            <div class="shop-column">
+                <h2>Schemes</h2>
+                <div id="scheme-container"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div
+        id="influence-tab"
+        class="tab-content hidden"
+    >
+        <h2>Dark Influence Upgrades</h2>
+        <div id="influence-upgrade-container"></div>
+    </div>
+
+    <div
+        id="souls-tab"
+        class="tab-content hidden"
+    >
+        <h2>Soul Upgrades</h2>
+        <div id="soul-upgrade-container"></div>
+    </div>
+</div>
+
+<script
+    type="module"
+    src="src/main.js"
+></script>
+
+</body>
+</html>
